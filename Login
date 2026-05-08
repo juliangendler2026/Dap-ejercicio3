@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class PantallaLogin extends StatelessWidget {
+  const PantallaLogin({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+
+    TextEditingController usuarioController = TextEditingController();
+    TextEditingController claveController = TextEditingController();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Inicio de Sesión"),
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+
+        child: Column(
+          children: [
+
+            TextField(
+              controller: usuarioController,
+              decoration: const InputDecoration(
+                labelText: 'Correo electrónico',
+              ),
+            ),
+
+            TextField(
+              controller: claveController,
+              decoration: const InputDecoration(
+                labelText: 'Contraseña',
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: () {
+
+                if (usuarioController.text.isEmpty &&
+                    claveController.text.isEmpty) {
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "El usuario y la contraseña están vacíos",
+                      ),
+                    ),
+                  );
+                }
+
+                else if (usuarioController.text.isEmpty) {
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "El usuario está vacío",
+                      ),
+                    ),
+                  );
+                }
+
+                else if (claveController.text.isEmpty) {
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "La contraseña está vacía",
+                      ),
+                    ),
+                  );
+                }
+
+                else if (usuarioController.text ==
+                        "juligendler@gmail.com" &&
+                    claveController.text == "Barco basurero") {
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "Login correcto",
+                      ),
+                    ),
+                  );
+
+                  context.go('/home');
+                }
+
+                else {
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "Usuario o contraseña incorrectos",
+                      ),
+                    ),
+                  );
+                }
+              },
+
+              child: const Text("Ingresar"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
